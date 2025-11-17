@@ -1,0 +1,15 @@
+{{- /*
+  Helpers for hospital chart
+*/ -}}
+{{- define "hospital.name" -}}
+{{- default .Chart.Name .Values.nameOverride -}}
+{{- end -}}
+
+{{- define "hospital.fullname" -}}
+{{- $name := default .Chart.Name .Values.nameOverride -}}
+{{- if .Release.Name -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- $name -}}
+{{- end -}}
+{{- end -}}

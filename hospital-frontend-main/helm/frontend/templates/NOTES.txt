@@ -1,0 +1,14 @@
+Thank you for installing the hospital-frontend chart.
+
+1. Get application URL by running these commands depending on the service/ingress setup:
+
+  - If using an Ingress (recommended):
+    - Configure DNS to point your domain to the ingress controller IP.
+    - Example: visit: http://example.com
+
+  - If using a ClusterIP service in a development cluster, port-forward:
+    kubectl port-forward svc/{{ include "hospital-frontend.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+    Then visit: http://localhost:{{ .Values.service.port }}
+
+2. To upgrade the release with a new image tag:
+   helm upgrade --set image.tag=NEW_TAG {{ .Release.Name }} ./helm/frontend

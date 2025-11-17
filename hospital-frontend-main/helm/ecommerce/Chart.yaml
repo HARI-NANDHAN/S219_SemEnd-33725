@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ecommerce
+description: A Helm chart that deploys frontend and backend services for the ecommerce app
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

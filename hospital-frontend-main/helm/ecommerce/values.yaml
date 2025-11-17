@@ -1,0 +1,34 @@
+replicaCount: 1
+
+frontend:
+  replicaCount: 2
+  image:
+    repository: harinandhan/s219_semendfrontend
+    tag: v1
+    pullPolicy: IfNotPresent
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30083
+  resources: {}
+
+backend:
+  replicaCount: 2
+  image:
+    repository: harinandhan/s219_semendbackend
+    tag: v1
+    pullPolicy: IfNotPresent
+  service:
+    type: NodePort
+    port: 8080
+    nodePort: 30082
+  resources: {}
+
+# Global settings
+serviceAccount:
+  create: false
+
+# Kubernetes metadata
+nodeSelector: {}
+tolerations: []
+affinity: {}

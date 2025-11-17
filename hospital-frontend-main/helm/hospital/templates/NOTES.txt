@@ -1,0 +1,19 @@
+Thank you for installing the hospital chart.
+
+To see the frontend:
+
+  # If service is NodePort you can use the node port
+  kubectl get svc -l app.kubernetes.io/instance={{ .Release.Name }} -n {{ .Release.Namespace }}
+
+  # Example: port-forward the frontend service to localhost
+  kubectl port-forward svc/{{ include "hospital.fullname" . }}-frontend 8080:{{ .Values.frontend.service.port }} -n {{ .Release.Namespace }}
+  # then open http://localhost:8080
+
+To see the backend:
+
+  kubectl port-forward svc/{{ include "hospital.fullname" . }}-backend 8081:{{ .Values.backend.service.port }} -n {{ .Release.Namespace }}
+  # then open http://localhost:8081 (or use API client)
+
+To upgrade image tag:
+
+  helm upgrade --install {{ .Release.Name }} . --set frontend.image.tag=NEW_TAG --set backend.image.tag=NEW_TAG
